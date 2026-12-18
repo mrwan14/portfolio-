@@ -48,7 +48,7 @@ export function ContactSection() {
                 Let&apos;s build something great
               </h2>
               <p className="text-zinc-400 text-base md:text-lg leading-relaxed max-w-lg">
-                Based in Cairo and open to opportunities in Riyadh, Dubai and remote. Tell me what
+                Based in Cairo and open to opportunities across MENA and remote. Tell me what
                 you&apos;re building and where I can help.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">

@@ -20,7 +20,7 @@ export const SITE_PROFILE = {
   title: 'Product Engineer',
   subtitle: 'Teleoceans · Cairo, Egypt',
   location: 'Cairo, Egypt',
-  openTo: 'Open to Riyadh, Dubai & Remote',
+  openTo: 'Open to MENA & Remote',
   focus: 'Web & Mobile Products, EN/AR RTL',
 };
 
