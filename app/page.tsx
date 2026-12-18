@@ -10,7 +10,7 @@ import { featuredProjects, otherProjects } from '@/data/projects';
 
 export default function Home() {
   return (
-    <main className="bg-black text-white min-h-screen">
+    <main id="main" className="bg-black text-white min-h-screen">
       <HeroSection />
       <ExperienceImpactSection />
       <FeaturedProjectsSection projects={featuredProjects} />

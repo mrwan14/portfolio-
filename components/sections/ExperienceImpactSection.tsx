@@ -1,68 +1,86 @@
-import { Section } from '@/components/layout/Section';
+import { Section, SectionHeading } from '@/components/layout/Section';
 import { Reveal } from '@/components/layout/Reveal';
-import { EXPERIENCE_INTRO, EXPERIENCE_ROLES } from '@/data/site';
+import { EXPERIENCE_ROLES } from '@/data/site';
+import { cn } from '@/lib/utils';
 
 export function ExperienceImpactSection() {
   return (
-    <Section className="border-t border-neutral-900">
+    <Section id="experience" className="border-t border-white/[0.06]">
       <Reveal>
-        <h2 className="text-4xl md:text-5xl font-light text-white tracking-tight mb-4">
-          Experience
-        </h2>
-        <p className="text-neutral-400 font-light text-base md:text-lg max-w-2xl mb-12">
-          {EXPERIENCE_INTRO.yearsLabel} of production work: {EXPERIENCE_INTRO.yearsDetail}
-        </p>
+        <SectionHeading
+          eyebrow="Career"
+          title="Experience"
+          description="Shipping production web and mobile products across SaaS, education, e-commerce, travel and marketplaces."
+        />
       </Reveal>
 
-      <div className="relative space-y-8">
-        <div
-          className="absolute left-[7px] top-3 bottom-3 w-px bg-neutral-800 hidden sm:block"
+      <ol className="relative space-y-6">
+        <span
+          className="absolute left-[7px] top-4 bottom-4 w-px bg-gradient-to-b from-emerald-400/50 via-white/[0.08] to-transparent hidden sm:block"
           aria-hidden
         />
         {EXPERIENCE_ROLES.map((role, i) => (
-          <Reveal key={`${role.company}-${role.dates}`} delayMs={i * 80}>
-            <article className="relative sm:pl-10">
-              <span
-                className="absolute left-0 top-3 hidden sm:block w-4 h-4 rounded-full border border-neutral-600 bg-neutral-950"
-                aria-hidden
-              >
-                <span className="absolute inset-1 rounded-full bg-neutral-400" />
-              </span>
-              <div className="rounded-2xl border border-neutral-800 bg-neutral-950/40 p-6 md:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-light text-white">
-                      {role.title}
-                    </h3>
-                    <p className="text-neutral-300 font-light mt-1">{role.company}</p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {role.current && (
-                      <span className="text-[11px] uppercase tracking-wider text-emerald-400/90 border border-emerald-500/30 rounded-full px-2.5 py-0.5">
-                        Current
-                      </span>
+          <li key={`${role.company}-${role.dates}`}>
+            <Reveal delayMs={i * 80}>
+              <article className="relative sm:pl-12">
+                <span
+                  className={cn(
+                    'absolute left-0 top-7 hidden sm:grid place-items-center w-[15px] h-[15px] rounded-full border bg-black',
+                    role.current ? 'border-emerald-400/70' : 'border-white/20'
+                  )}
+                  aria-hidden
+                >
+                  <span
+                    className={cn(
+                      'w-[7px] h-[7px] rounded-full',
+                      role.current
+                        ? 'bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]'
+                        : 'bg-zinc-500'
                     )}
-                    <p className="text-neutral-500 text-sm font-light">{role.dates}</p>
+                  />
+                </span>
+                <div
+                  className={cn(
+                    'rounded-2xl border p-6 md:p-8 transition-colors',
+                    role.current
+                      ? 'border-emerald-400/20 bg-gradient-to-br from-emerald-400/[0.05] via-zinc-950 to-zinc-950'
+                      : 'border-white/[0.08] bg-zinc-950 hover:border-white/[0.12]'
+                  )}
+                >
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-6 mb-5">
+                    <div>
+                      <h3 className="text-lg md:text-xl font-semibold text-white tracking-tight">
+                        {role.title}
+                      </h3>
+                      <p className="text-zinc-300 font-medium mt-0.5">{role.company}</p>
+                    </div>
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      {role.current && (
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-400/10 border border-emerald-400/25 rounded-full px-2.5 py-0.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden />
+                          Current
+                        </span>
+                      )}
+                      <p className="text-sm text-zinc-400 tabular-nums">{role.dates}</p>
+                    </div>
                   </div>
+                  <ul className="space-y-2.5">
+                    {role.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3 text-[15px] text-zinc-400 leading-relaxed">
+                        <span
+                          className="mt-[9px] h-1 w-1 rounded-full bg-zinc-500 shrink-0"
+                          aria-hidden
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-2.5">
-                  {role.bullets.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className="text-neutral-400 text-sm font-light leading-relaxed flex gap-2"
-                    >
-                      <span className="text-neutral-600 shrink-0" aria-hidden>
-                        •
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </Reveal>
+              </article>
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ol>
     </Section>
   );
 }

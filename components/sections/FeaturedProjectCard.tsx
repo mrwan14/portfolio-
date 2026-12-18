@@ -1,111 +1,114 @@
+'use client';
+
 import Link from 'next/link';
-import { ExternalLink } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { Project } from '@/data/projects';
+import { hasLiveUrl, type Project } from '@/data/projects';
+import { ProjectVisual } from '@/components/projects/ProjectVisual';
 
 type FeaturedProjectCardProps = {
   project: Project;
+  /** Flagship: horizontal layout spanning the full row on desktop */
+  flagship?: boolean;
 };
 
-export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
-  const hasLiveUrl = project.url && project.url !== '#' && !project.proprietary;
-  const highlights = project.highlights.slice(0, 3);
-  const tech = project.techStack.slice(0, 6);
+export function FeaturedProjectCard({ project, flagship = false }: FeaturedProjectCardProps) {
+  const reduceMotion = useReducedMotion();
+  const live = hasLiveUrl(project);
+  const caseStudyHref = `/projects/${project.slug}`;
 
   return (
-    <article
+    <motion.article
+      whileHover={reduceMotion ? undefined : { y: -4 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
       className={cn(
-        'group h-full flex flex-col rounded-2xl border border-neutral-800 bg-neutral-950/50 p-8 transition-all duration-300',
-        'motion-safe:hover:scale-[1.02] motion-safe:hover:shadow-xl motion-safe:hover:shadow-neutral-500/10 motion-safe:hover:ring-1 motion-safe:hover:ring-white/10',
-        'motion-reduce:hover:scale-100'
+        'group relative h-full rounded-2xl border border-white/[0.08] bg-zinc-950 p-4 sm:p-5',
+        'transition-[border-color,box-shadow] duration-300',
+        'hover:border-emerald-400/25 hover:shadow-[0_24px_60px_-24px_rgba(16,185,129,0.28)]',
+        flagship ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-center' : 'flex flex-col'
       )}
     >
-      <div className="flex-1 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h3 className="text-xl md:text-2xl font-light text-white group-hover:text-neutral-100 transition-colors">
-              {project.title}
-            </h3>
-            {project.role && (
-              <p className="text-neutral-400 text-sm font-light mt-1">{project.role}</p>
-            )}
-            <p className="text-neutral-500 text-sm font-light mt-1">{project.tagline}</p>
-          </div>
-          {project.comingSoon && (
-            <span className="text-xs font-medium uppercase tracking-wider text-amber-500/90">
-              Soon
-            </span>
+      <Link
+        href={caseStudyHref}
+        tabIndex={-1}
+        aria-hidden
+        className={cn('block', flagship && 'lg:col-span-7')}
+      >
+        <ProjectVisual
+          project={project}
+          priority={flagship}
+          sizes={flagship ? '(min-width: 1024px) 720px, 100vw' : '(min-width: 768px) 600px, 100vw'}
+        />
+      </Link>
+
+      <div
+        className={cn(
+          'flex flex-col flex-1',
+          flagship ? 'lg:col-span-5 lg:pr-3 pt-1' : 'pt-5 px-1'
+        )}
+      >
+        {flagship && (
+          <span className="self-start mb-3 rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+            Flagship
+          </span>
+        )}
+        <h3
+          className={cn(
+            'font-semibold text-white tracking-tight',
+            flagship ? 'text-2xl md:text-3xl' : 'text-xl'
           )}
-          {project.proprietary && (
-            <span className="text-xs font-medium uppercase tracking-wider text-neutral-500">
-              Client project
-            </span>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <Badge
-              key={tag}
-              variant="outline"
-              className="border-neutral-600 bg-neutral-900/60 text-neutral-300 font-light"
-            >
-              {tag}
-            </Badge>
-          ))}
-        </div>
-        {highlights.length > 0 && (
-          <ul className="space-y-2 pt-1">
-            {highlights.map((line) => (
-              <li
-                key={line}
-                className="text-neutral-400 text-sm font-light leading-relaxed flex gap-2"
-              >
-                <span className="text-neutral-600 shrink-0" aria-hidden>
-                  •
-                </span>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        {project.impact && (
-          <p className="text-neutral-500 text-sm font-light leading-relaxed pt-1">
-            {project.impact}
-          </p>
-        )}
-        {tech.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {tech.map((item) => (
-              <span
-                key={item}
-                className="text-[11px] font-light text-neutral-500 border border-neutral-800 rounded-md px-2 py-0.5"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-      <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-neutral-800/80">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex items-center justify-center rounded-lg bg-white text-black px-4 py-2.5 text-sm font-medium hover:bg-neutral-200 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          View Details
-        </Link>
-        {hasLiveUrl && (
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-700 text-neutral-300 px-4 py-2.5 text-sm font-light hover:border-neutral-500 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500"
-          >
-            Live site
-            <ExternalLink className="w-4 h-4" aria-hidden />
-          </a>
+          {project.title}
+        </h3>
+        {project.role && <p className="text-sm font-medium text-zinc-300 mt-1">{project.role}</p>}
+        {project.tagline !== project.role && (
+          <p className="text-sm text-zinc-400 mt-1">{project.tagline}</p>
         )}
+
+        <ul className="mt-4 space-y-2">
+          {project.highlights.map((line) => (
+            <li key={line} className="flex gap-2.5 text-sm text-zinc-400 leading-relaxed">
+              <span className="mt-2 h-1 w-1 rounded-full bg-emerald-400/70 shrink-0" aria-hidden />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
+          {project.techStack.map((item) => (
+            <li
+              key={item}
+              className="text-xs text-zinc-300 bg-white/[0.04] border border-white/[0.06] rounded-md px-2 py-0.5"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto pt-6 flex flex-wrap items-center gap-2.5">
+          <Link
+            href={caseStudyHref}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-white text-black px-3.5 py-2 text-sm font-medium hover:bg-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+          >
+            Case study
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+            <span className="sr-only">: {project.title}</span>
+          </Link>
+          {live && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-zinc-200 hover:text-white hover:border-emerald-400/40 hover:bg-emerald-400/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+            >
+              Live site
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
+              <span className="sr-only">: {project.title} (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

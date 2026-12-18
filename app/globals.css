@@ -10,6 +10,19 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep anchored sections clear of the sticky navbar */
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: rgba(52, 211, 153, 0.3);
+  color: #fff;
 }
 
 body {

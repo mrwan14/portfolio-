@@ -1,11 +1,27 @@
-/** Hero is the opening beat: seniority first, details in later sections */
+export const SITE_URL = 'https://www.marwantaha.com';
+export const CV_PATH = '/Marwan_Abdelwahab_CV_2026-12.pdf';
+
+export const SITE_META = {
+  title: 'Marwan Abdelwahab | Product Engineer',
+  description:
+    'Frontend-first Product Engineer shipping production web and mobile products with TypeScript, React, Next.js and React Native. Strong EN/AR RTL expertise.',
+};
+
 export const SITE_HERO = {
-  headline: 'Senior Frontend Engineer',
-  currentRole: 'Leading frontend architecture at Teleoceans',
-  paragraphs: [
-    'Specializing in React.js, Next.js, and TypeScript, with proven expertise in building scalable products, leading frontend architecture, and mentoring teams. Passionate about product impact, writing maintainable code, and leveraging modern tools to ship faster.',
-    'Known for questioning designs, suggesting improvements based on user behavior, and taking responsibility for code quality. Actively guides AI-assisted workflows to accelerate development while maintaining excellence. 4+ years of hands-on production experience across marketplaces, multilingual platforms, and high-scale systems.',
-  ],
+  eyebrow: 'Senior Frontend Engineer at Teleoceans · Cairo',
+  headline: 'Product Engineer',
+  subtitle: 'TypeScript · React · Next.js · React Native · Web & Mobile Products',
+  summary:
+    'Frontend-first Product Engineer shipping production web and mobile products with TypeScript, React, Next.js and React Native. I own complete product surfaces—public sites, multi-tenant dashboards, mobile apps, APIs, auth and deployment—with strong EN/AR RTL expertise and modern AI-assisted engineering workflows.',
+};
+
+export const SITE_PROFILE = {
+  name: 'Marwan Abdelwahab',
+  title: 'Product Engineer',
+  subtitle: 'Teleoceans · Cairo, Egypt',
+  location: 'Cairo, Egypt',
+  openTo: 'Open to Riyadh, Dubai & Remote',
+  focus: 'Web & Mobile Products, EN/AR RTL',
 };
 
 export const SITE_CONTACT = {
@@ -17,6 +33,13 @@ export const SITE_CONTACT = {
   portfolio: 'https://www.marwantaha.com/',
 };
 
+export const NAV_LINKS = [
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Contact', href: '/#contact' },
+];
+
 export type ExperienceRole = {
   title: string;
   company: string;
@@ -27,92 +50,82 @@ export type ExperienceRole = {
 
 export const EXPERIENCE_ROLES: ExperienceRole[] = [
   {
-    title: 'Senior Frontend Developer',
+    title: 'Senior Frontend Engineer',
     company: 'Teleoceans',
-    dates: 'April 2024 – Present',
+    dates: 'Apr 2026 – Present',
     current: true,
     bullets: [
-      'Led frontend architecture decisions and mentored team members across multiple product features',
-      'Architected scalable React/Next.js solutions, focusing on performance, accessibility, and user experience',
-      'Collaborated with product and design teams to identify improvements based on customer behavior and usage patterns',
-      'Owned frontend features from concept through production, including testing, debugging, and optimization',
+      'Build production web and mobile products for clients across SaaS, education, e-commerce and travel, including Loop, Erasmus+ Egypt, Homie and C-Trips.',
+      'Develop with Next.js, React, TypeScript and React Native, supported by automated testing.',
+      'Own frontend features from concept through production, including testing, debugging and optimisation.',
     ],
   },
   {
-    title: 'Contract Frontend Developer',
-    company: 'Aura Space & Multiple Clients',
-    dates: '2024 – 2026',
+    title: 'Freelance Product & Front-End Engineer',
+    company: 'Independent',
+    dates: 'May 2024 – Apr 2026',
     bullets: [
-      'Led frontend development for Aura Space workspace management (analytics, client tracking, CRUD operations)',
-      'Contributed to Aura’s core development team, architecting scalable solutions across client projects',
-      'Delivered end-to-end frontend solutions across fintech, e-commerce, real estate, hospitality, and education',
-      'Designed and implemented scalable architectures with API integrations, state management, and performance optimization',
-      'Led multilingual (EN/AR) product builds with full RTL/LTR support and accessibility compliance',
-      'Leveraged AI-assisted tools to accelerate development, reduce bugs, and improve code quality',
+      'Delivered end-to-end web and full-stack products for startups and clients across marketplaces, SaaS and content platforms.',
+      'Built Qwicoo and Peak Salaries solo, from architecture to production.',
+      'Designed and implemented scalable architectures with API integrations and state management.',
     ],
   },
   {
-    title: 'Frontend Developer',
+    title: 'Front-End Developer',
     company: 'Cdia Software House',
-    dates: 'Jan 2023 – April 2024',
+    dates: 'Sept 2023 – May 2024',
     bullets: [
-      'Built and maintained scalable React.js applications, collaborating closely with designers and backend teams',
-      'Optimized component rendering and asset loading, improving application performance',
-      'Developed reusable and type-safe components using TypeScript',
+      'Built and maintained scalable React.js and TypeScript applications, collaborating with design and backend teams.',
+      'Optimised component rendering and asset loading to improve application performance.',
+      'Developed reusable, type-safe components in TypeScript, improving maintainability and developer efficiency.',
     ],
   },
-];
-
-export const EXPERIENCE_INTRO = {
-  yearsLabel: '4+ years',
-  yearsDetail:
-    'intense, high-impact shipping across Teleoceans, Aura Space, and client products: marketplaces, SaaS, education, hospitality, real estate, and fintech.',
-};
-
-export const CORE_STRENGTHS = [
-  'Scalable Frontend Architecture',
-  'React & Next.js Expertise',
-  'TypeScript Mastery',
-  'Performance Optimization',
-  'API Integration',
-  'Multilingual (RTL/LTR) Development',
-  'Accessible Interfaces',
-  'Team Leadership & Mentorship',
-  'Product-Driven Thinking',
-  'AI-Assisted Workflows',
-  'Mobile & Web Development',
 ];
 
 export const TECHNICAL_SKILLS: { category: string; items: string[] }[] = [
   {
-    category: 'Languages',
-    items: ['JavaScript', 'TypeScript', 'HTML5', 'CSS3'],
-  },
-  {
-    category: 'Frontend Frameworks',
-    items: ['React.js', 'Next.js (App Router)', 'Flutter', 'Redux', 'React Query', 'TanStack Query'],
-  },
-  {
-    category: 'Styling & Design',
-    items: ['Tailwind CSS', 'Material-UI', 'Bootstrap', 'Framer Motion', 'GSAP', 'Lottie'],
-  },
-  {
-    category: 'Backend & Integration',
-    items: ['REST APIs', 'Supabase', 'Firebase', 'React Hook Form', 'Yup / Zod'],
-  },
-  {
-    category: 'Tools & Platforms',
-    items: ['Git / GitHub', 'Vercel', 'Responsive design', 'Web performance', 'Accessibility (a11y)'],
-  },
-  {
-    category: 'Practices',
+    category: 'Core',
     items: [
-      'Component-based architecture',
-      'State management',
-      'Server / Client rendering',
-      'Code review leadership',
-      'Agile methodologies',
-      'Mentorship',
+      'TypeScript',
+      'JavaScript',
+      'React',
+      'Next.js (App Router)',
+      'React Native (Expo)',
+      'HTML5',
+      'CSS3',
+    ],
+  },
+  {
+    category: 'UI & Styling',
+    items: [
+      'Tailwind CSS',
+      'Material UI',
+      'Radix UI',
+      'Framer Motion',
+      'Design Systems',
+      'EN/AR RTL/LTR',
+    ],
+  },
+  {
+    category: 'State & Data',
+    items: ['TanStack Query', 'Redux', 'Zustand', 'React Hook Form', 'Zod'],
+  },
+  {
+    category: 'Backend & Delivery',
+    items: [
+      'REST APIs',
+      'Supabase',
+      'PostgreSQL',
+      'Firebase',
+      'Strapi',
+      'Auth',
+      'Git/GitHub',
+      'Vercel',
+      'Docker',
+      'Vitest',
+      'Jest',
+      'Maestro',
+      'AI-Assisted Workflows',
     ],
   },
 ];
@@ -121,7 +134,7 @@ export const EDUCATION = {
   degree: "Bachelor's Degree in Software Engineering",
   dates: '2019 – 2023',
   school: 'Faculty of Computers and Artificial Intelligence, Helwan University',
-  project: 'Graduation Project: Korek App, Vehicle Management System',
+  project: 'Graduation Project: Korek App — Vehicle Management System',
 };
 
 export const LANGUAGES = [

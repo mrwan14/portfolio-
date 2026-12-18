@@ -17,9 +17,25 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (!project) {
     return { title: 'Project' };
   }
+  const title = `${project.title} | Marwan Abdelwahab`;
+  const images = project.image ? [{ url: project.image, width: 1280, height: 800 }] : undefined;
   return {
-    title: `${project.title} | Marwan Abdelwahab`,
+    title,
     description: project.tagline,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      type: 'article',
+      title,
+      description: project.tagline,
+      url: `/projects/${project.slug}`,
+      ...(images && { images }),
+    },
+    twitter: {
+      card: images ? 'summary_large_image' : 'summary',
+      title,
+      description: project.tagline,
+      ...(images && { images: images.map((i) => i.url) }),
+    },
   };
 }
 
@@ -28,8 +44,8 @@ export default function ProjectPage({ params }: PageProps) {
   if (!project) notFound();
 
   return (
-    <main className="bg-black text-white min-h-screen">
-      <div className="max-w-7xl mx-auto px-6 py-16 md:py-24">
+    <main id="main" className="bg-black text-white min-h-screen">
+      <div className="max-w-7xl mx-auto px-6 py-12 md:py-20">
         <ProjectDetailContent project={project} />
       </div>
       <Footer />
